@@ -87,7 +87,7 @@ async function BitmapGenerator(cfg) {
         }
         // 这里的shift+2 offset+1是历史遗留问题
         const shift = 2 + glyph.metrics.horiAdvance / 64;
-        const offset = (code < 128 ? glyph.bitmapLeft + cfg.offset_en.x : (code < 505 ? 0 : 1 + glyph.bitmapLeft + cfg.offset_cn.x));
+        const offset = (code < 128 ? 1 + glyph.bitmapLeft + cfg.offset_en.x : (code < 505 ? 0 : 1 + glyph.bitmapLeft + cfg.offset_cn.x));
         
         return new Jimp({ 
             width: glyph.bitmap.width,
